@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>カチカチくん Lite</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">カチカチくん Lite</div>
+    <button id="allReset" class="btn btn--danger" type="button">ALL RESET</button>
+  </header>
+
+  <main class="container">
+    <!-- ゲーム数（必要なら使う） -->
+    <section class="card">
+      <div class="row row--space">
+        <h2 class="card__title">G</h2>
+        <div class="count" id="gCount">0</div>
+      </div>
+      <div class="row">
+        <button class="btn" data-g="1" type="button">+1</button>
+        <button class="btn" data-g="10" type="button">+10</button>
+        <button id="gReset" class="btn btn--ghost" type="button">RESET</button>
+      </div>
+      <div class="muted">※物理同様、手で増やす方式（自動計算なし）</div>
+    </section>
+
+    <!-- 小役カウンタ（元ネタ風：増えるだけ） -->
+    <section class="card">
+      <div class="row row--space">
+        <h2 class="card__title">COUNTERS</h2>
+        <button id="labelBtn" class="btn btn--ghost" type="button">ラベル変更</button>
+      </div>
+
+      <div id="grid" class="grid"></div>
+      <div class="muted">タップで +1。長押しで連打。</div>
+    </section>
+
+    <dialog id="labelDialog" class="dialog">
+      <div class="dialog__box">
+        <h3>ラベル変更</h3>
+        <div class="muted">物理の「シール貼り替え」相当（機能はカウントのみ）。</div>
+        <div id="labelList" class="labelList"></div>
+        <div class="row row--end">
+          <button id="closeLabel" class="btn btn--primary" type="button">閉じる</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
